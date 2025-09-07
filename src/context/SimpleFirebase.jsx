@@ -18,6 +18,9 @@ import { auth, firestore } from "../config/firebase";
 const FirebaseContext = createContext(null);
 export const useFirebase = () => useContext(FirebaseContext);
 
+// Export db for compatibility
+export const db = firestore;
+
 const formatDate = (date = new Date()) => date.toLocaleDateString("en-CA");
 
 export const SimpleFirebaseProvider = ({ children }) => {
